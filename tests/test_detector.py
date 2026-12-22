@@ -53,7 +53,7 @@ def test_username_spraying():
 
 
 def test_success_after_failures_is_critical_and_first():
-    events = [ev(i) for i in range(6)] + [ev(30, kind="accepted", user="deploy")]
+    events = [ev(i) for i in range(6)] + [ev(30, kind="accepted", user="root")]
     report = detect(events)
     assert report["alerts"][0]["type"] == "success_after_failures"
     assert report["alerts"][0]["severity"] == "critical"
@@ -75,3 +75,71 @@ def test_sample_log_expected_alerts():
         ("192.0.2.77", "brute_force"), ("192.0.2.77", "success_after_failures"),
     }
     assert not any(ip in ("192.0.2.10", "192.0.2.20") for ip, _ in found)
+
+
+def test_success_for_different_username_is_not_correlated():
+    events = [ev(i, user="root") for i in range(6)]
+    events.append(ev(30, kind="accepted", user="deploy"))
+
+    report = detect(events)
+
+    assert "success_after_failures" not in types(report)
+
+
+def test_brute_force_username_count_comes_from_same_window():
+    events = [ev(i, user="root") for i in range(5)]
+    events += [
+        ev(100 + i * 3, user=f"spray_user_{i}")
+        for i in range(4)
+    ]
+
+    report = detect(
+        events,
+        threshold=5,
+        window_seconds=10,
+        spray_users=4,
+    )
+
+    brute_force = next(
+        alert for alert in report["alerts"]
+        if alert["type"] == "brute_force"
+    )
+    spraying = next(
+        alert for alert in report["alerts"]
+        if alert["type"] == "username_spraying"
+    )
+
+    assert brute_force["attempts_in_window"] == 5
+    assert brute_force["distinct_users_in_window"] == 1
+    assert spraying["distinct_users_in_window"] == 4
+
+
+def test_success_after_failures_outside_lookback_is_ignored():
+    events = [ev(i, user="root") for i in range(6)]
+    events.append(ev(700, kind="accepted", user="root"))
+
+    report = detect(events, lookback_seconds=600)
+
+    assert "success_after_failures" not in types(report)
+
+
+def test_invalid_detection_parameters_are_rejected():
+    invalid_parameters = [
+        {"threshold": 0},
+        {"window_seconds": 0},
+        {"spray_users": 0},
+        {"lookback_seconds": 0},
+        {"threshold": -1},
+        {"threshold": True},
+        {"window_seconds": 1.5},
+    ]
+
+    for parameters in invalid_parameters:
+        try:
+            detect([], **parameters)
+        except ValueError:
+            continue
+
+        raise AssertionError(
+            f"Expected ValueError for parameters: {parameters}"
+        )
