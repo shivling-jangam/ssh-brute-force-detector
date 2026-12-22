@@ -91,3 +91,8 @@ The detector supports configurable thresholds and time windows. These rules are 
 6. Follow organizational incident-response procedures before taking containment action.
 
 Alerts include evidence, MITRE ATT&CK mapping, and recommended investigation actions.
+
+
+## 🚀 Live Dashboard
+
+[Open Live Dashboard](https://ssh-brute-force-detector-ccpeuhw3yeeac2vxntp9ga.streamlit.app)
