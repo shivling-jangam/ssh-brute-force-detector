@@ -1,5 +1,11 @@
 # SSH Brute Force Detector
 
+[![SSH Detector CI](https://github.com/shivling-jangam/ssh-brute-force-detector/actions/workflows/ci.yml/badge.svg)](https://github.com/shivling-jangam/ssh-brute-force-detector/actions/workflows/ci.yml)
+
+
+
+
+
 A defensive cybersecurity and SOC portfolio project for detecting suspicious SSH authentication activity from OpenSSH authentication logs.
 
 The tool identifies:
