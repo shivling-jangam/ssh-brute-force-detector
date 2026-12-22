@@ -96,3 +96,8 @@ Alerts include evidence, MITRE ATT&CK mapping, and recommended investigation act
 ## 🚀 Live Dashboard
 
 [Open Live Dashboard](https://ssh-brute-force-detector-ccpeuhw3yeeac2vxntp9ga.streamlit.app)
+
+
+## Dashboard Preview
+
+![SSH Brute Force Detector Dashboard](screenshots/dashboard-overview.png)
