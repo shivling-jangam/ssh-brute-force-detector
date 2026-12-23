@@ -106,4 +106,13 @@ Alerts include evidence, MITRE ATT&CK mapping, and recommended investigation act
 
 ## Dashboard Preview
 
-![SSH Brute Force Detector Dashboard](screenshots/dashboard-overview.png)
+![SSH Brute Force Detector Dashboard](screenshots/dashboard-overview.png) 
+
+
+## Author
+
+**Shivling Jangam**  
+B.Tech AI & ML Student | Aspiring SOC Analyst
+
+- GitHub: [shivling-jangam](https://github.com/shivling-jangam)
+- LinkedIn: [Shivling Jangam](https://www.linkedin.com/in/shivling-jangam-55a37a415/)
